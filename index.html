@@ -125,7 +125,7 @@ header{gap:10px;padding:10px 14px;flex-wrap:nowrap}
 <script>
 let products=[],dept='all',sub='all';
 const grid=document.getElementById('grid'),q=document.getElementById('q'),sort=document.getElementById('sort');
-const DEPTS=[['all','all'],['luxury','luxury'],['adult','adult 18+'],['men','men'],['women','women'],['kids','kids'],['unisex','unisex'],['home','home'],['car','car'],['pets','pets']];
+const DEPTS=[['all','all'],['luxury','luxury'],['adult','adult 18+'],['smoke','smoke 21+'],['men','men'],['women','women'],['kids','kids'],['unisex','unisex'],['home','home'],['car','car'],['pets','pets']];
 const arrow='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M9 7h8v8"/></svg>';
 const MODE=document.body.dataset.mode||(location.pathname.includes('tiktok-shop')?'tiktok':'main');
 const mqWords=MODE==='tiktok'?['TikTok Shop','Luxury','Real Silver','Leather','Moissanite','Tech','Accessories','Checkout on TikTok','No Fake Shit']:['Site Exclusives','Luxury','Real Silver','Leather','Kids','Men','Tech','Pets','Home','Crazy Variety','No Fake Shit'];
@@ -145,7 +145,7 @@ function render(){
   document.getElementById('count').textContent=list.length+' products';
   grid.innerHTML=list.length?list.map(p=>{const site=p.source==='site';const href='product.html?id='+p.id;return `
    <a class="card" href="${href}" target="_self" rel="noopener" aria-label="${site?'Checkout':'Buy'} ${p.name}">
-    <div class="ph">${p.luxury?'<span class="lux-tag">Luxury</span>':''}${site?'<span class="site-tag">'+(p.dept==='adult'?'18+ Site Exclusive':'Site Exclusive')+'</span>':''}${p.soldOut?'<span class="sold-tag">Sold out</span>':''}${p.img?`<img loading="lazy" src="${p.img}" alt="">`:'<span>OFF ISHLE</span>'}${site?`<button class="add-cart" onclick="addCart(event,'${p.id}')">Add to cart</button>`:''}</div>
+    <div class="ph">${p.luxury?'<span class="lux-tag">Luxury</span>':''}${site?'<span class="site-tag">'+(p.dept==='adult'?'18+ Site Exclusive':p.dept==='smoke'?'21+ Site Exclusive':'Site Exclusive')+'</span>':''}${p.soldOut?'<span class="sold-tag">Sold out</span>':''}${p.img?`<img loading="lazy" src="${p.img}" alt="">`:'<span>OFF ISHLE</span>'}${site?`<button class="add-cart" onclick="addCart(event,'${p.id}')">Add to cart</button>`:''}</div>
     <div class="meta"><div class="dept-tag">${p.dept} / ${p.sub}${site?' / request drop':''}</div><div class="name">${p.name}</div>
     <div class="row"><span class="price">${p.priceLabel?'$'+p.priceLabel:'$'+p.price.toFixed(2)}</span><span class="buy${p.soldOut?' out':''}">${p.soldOut?'Sold out':(site?'Request ':'Buy ')+arrow}</span></div></div>
    </a>`}).join(''):'<div class="empty">nothing here rn</div>';
@@ -215,7 +215,7 @@ function pmat(p){const n=p.name.toLowerCase();if(n.includes('925')||n.includes('
 function pdesc(p){if(p.dept==='adult')return`A discreet ${p.sub.replace(/s$/,'')} in body-conscious silicone, from the OFF ISHLE adult wellness collection. Plain, unmarked packaging. 18+ only.`;if(p.luxury)return`OFF ISHLE Luxury — real materials only, no fake claims. Selected for quality first: honest material and a clean finish.`;return`${p.name} — from the OFF ISHLE ${p.dept} collection. Real usefulness, honest materials, no fake-luxury markup.`}
 async function openProduct(id){const all=await pall();const p=all.find(x=>String(x.id)===String(id));if(!p)return;const site=p.source==='site';
  document.getElementById('pcontent').innerHTML=`<div class="pgrid">
- <div class="pph">${p.luxury?'<span class="ptag">Luxury</span>':site?`<span class="ptag">${p.dept==='adult'?'18+ Site Exclusive':'Site Exclusive'}</span>`:''}<img src="${p.img}" alt=""></div>
+ <div class="pph">${p.luxury?'<span class="ptag">Luxury</span>':site?`<span class="ptag">${p.dept==='adult'?'18+ Site Exclusive':p.dept==='smoke'?'21+ Site Exclusive':'Site Exclusive'}</span>`:''}<img src="${p.img}" alt=""></div>
  <div class="pinfo"><div class="pdept">${pesc(p.dept)} / ${pesc(p.sub)}${site?' / Site Exclusive':' / TikTok Shop'}</div>
  <h2>${pesc(p.name)}</h2><div class="pprice">$${p.price.toFixed(2)}</div><p class="pdesc">${pdesc(p)}</p>
  <div class="pspecs">
