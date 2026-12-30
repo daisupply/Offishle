@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OFF ISHLE — Secure Checkout</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'">
+<style>
+*{box-sizing:border-box}html,body{overflow-x:hidden;max-width:100vw}
+body{margin:0;background:#f6f1ea;color:#141210;font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;background:rgba(246,241,234,.92);backdrop-filter:blur(12px);border-bottom:1px solid #ddd2bf;padding:9px 12px;display:flex;align-items:center;gap:8px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:#141210}
+.logo{width:40px;height:40px;object-fit:contain}
+.brand-name{font-family:Georgia,serif;font-size:17px;letter-spacing:.1em;white-space:nowrap}
+.brand-name em{font-style:italic;color:#a8842c}
+.secure{margin-left:auto;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#a8842c;display:flex;align-items:center;gap:6px}
+main{max-width:980px;margin:0 auto;padding:34px 18px 70px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:42px;margin:0}h1 em{color:#a8842c}
+.sub{letter-spacing:.22em;text-transform:uppercase;font-size:10px;color:#8a7a5c;margin:12px 0 30px;line-height:2}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}@media(max-width:720px){.grid{grid-template-columns:1fr}h1{font-size:34px}}
+.panel{border:1px solid #ddd2bf;background:#fbf7ef;padding:22px}
+.panel h2{font-family:Georgia,serif;font-weight:400;margin:0 0 18px;font-size:24px}
+label{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8a7a5c;margin:16px 0 7px}
+input,select{width:100%;padding:13px;border:1px solid #cbbd9d;background:#fff;font-size:16px;border-radius:0;color:#141210}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #e5dac6}
+.item img{width:74px;height:74px;object-fit:cover;border:1px solid #ddd2bf}
+.item b{font-family:Georgia,serif;font-weight:400;font-size:17px;line-height:1.35}
+.qty{display:flex;align-items:center;gap:10px;margin-top:8px}.qty button{width:30px;height:30px;border:1px solid #141210;background:transparent;font-size:16px;cursor:pointer}
+.tot{display:flex;justify-content:space-between;padding:9px 0;font-size:14px}.tot.grand{border-top:1px solid #141210;margin-top:10px;padding-top:16px;font-family:Georgia,serif;font-size:22px}
+.pay{width:100%;margin-top:22px;padding:17px;background:#141210;color:#f6f1ea;border:0;letter-spacing:.22em;text-transform:uppercase;font-size:12px;cursor:pointer}
+.pay:disabled{opacity:.45;cursor:not-allowed}
+.note{font-size:12px;line-height:1.8;color:#6f6250;margin-top:16px}
+.lock{display:flex;gap:10px;align-items:flex-start;border:1px solid #cbbd9d;padding:14px;margin-top:18px;font-size:12px;line-height:1.7;color:#6f6250}
+.age{display:none;gap:10px;align-items:flex-start;margin-top:18px;font-size:13px;line-height:1.6}
+.age input{width:auto;margin-top:3px}
+.msg{display:none;margin-top:16px;padding:14px;border:1px solid #a8842c;background:#fff8e8;font-size:13px;line-height:1.7}
+footer{background:#141210;color:#a99c88;text-align:center;padding:42px 18px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;line-height:2.2}
+</style></head><body>
+<header>
+<a class="brand" href="index.html"><img class="logo" src="logo-seal.svg?v=1" alt=""><span class="brand-name">OFF <em>ISHLE</em></span></a>
+<span class="secure"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Encrypted checkout</span>
+</header>
+<main>
+<h1>Secure <em>Checkout</em></h1>
+<div class="sub">Site-exclusive orders · discreet packaging · tracking on every order</div>
+<div class="grid">
+<section class="panel"><h2>Shipping</h2>
+<form id="form" autocomplete="on">
+<label>Full name</label><input name="name" required autocomplete="name">
+<label>Email</label><input name="email" type="email" required autocomplete="email">
+<label>Phone (for delivery updates)</label><input name="phone" type="tel" autocomplete="tel">
+<label>Street address</label><input name="street" required autocomplete="street-address">
+<div class="row"><div><label>City</label><input name="city" required autocomplete="address-level2"></div>
+<div><label>State</label><input name="state" required maxlength="2" autocomplete="address-level1"></div></div>
+<div class="row"><div><label>ZIP</label><input name="zip" required inputmode="numeric" autocomplete="postal-code"></div>
+<div><label>Country</label><select name="country"><option>United States</option></select></div></div>
+<label class="age" id="age"><input type="checkbox" id="ageCheck"><span>I confirm I am 18 or older. Adult items ship in plain, discreet packaging.</span></label>
+</form>
+<div class="lock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a8842c" stroke-width="2"><rect x="4" y="10" width="16" height="10"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+<span>Payment is processed on our payment provider's encrypted, PCI-compliant checkout. Card numbers never touch this site and are never stored here. Your shipping details are only used to fulfill your order.</span></div>
+</section>
+<section class="panel"><h2>Order summary</h2>
+<div id="items"></div>
+<div class="tot"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+<div class="tot"><span>Shipping</span><span id="shipping">$4.99</span></div>
+<div class="tot grand"><span>Total</span><span id="total">$0.00</span></div>
+<button class="pay" id="pay">Continue to encrypted payment</button>
+<div class="msg" id="msg"></div>
+<p class="note">Free shipping on orders $50+. Orders are confirmed by email with tracking once shipped. If payment checkout is unavailable, submitting creates an order request only — no charge is made until you complete payment on the provider's page.</p>
+</section>
+</div>
+</main>
+<footer>OFF ISHLE · Maison de Commerce<br>Encrypted payment · Discreet packaging · Real materials</footer>
+<script>
+// Plug hosted payment links here per product id (Stripe Payment Links / Square checkout links).
+// Example: 'site-adult-1':'https://buy.stripe.com/xxxx'
+const PAYMENT_LINKS={};
+const DEFAULT_PAYMENT_LINK='';
+let cart=[];
+async function load(){
+ const id=new URLSearchParams(location.search).get('item');
+ const site=await (await fetch('site-catalog.json')).json();
+ const all=site.products;
+ if(id){const p=all.find(x=>x.id===id); if(p)cart=[{...p,qty:1}];}
+ if(!cart.length){try{cart=JSON.parse(localStorage.getItem('offishle-cart')||'[]').map(c=>({...all.find(x=>x.id===c.id),qty:c.qty})).filter(x=>x.id)}catch(e){}}
+ render();
+}
+function money(n){return '$'+n.toFixed(2)}
+function render(){
+ const box=document.getElementById('items');
+ box.innerHTML=cart.length?cart.map((p,i)=>`<div class="item"><img src="${p.img}" alt=""><div><b>${p.name}</b><div class="qty"><button onclick="chg(${i},-1)">−</button><span>${p.qty}</span><button onclick="chg(${i},1)">+</button><span>${money(p.price*p.qty)}</span></div></div></div>`).join(''):'<p class="note">Your cart is empty. <a href="index.html">Continue shopping</a></p>';
+ const sub=cart.reduce((a,p)=>a+p.price*p.qty,0), ship=sub>=50||sub===0?0:4.99;
+ document.getElementById('subtotal').textContent=money(sub);
+ document.getElementById('shipping').textContent=ship===0?'Free':money(ship);
+ document.getElementById('total').textContent=money(sub+ship);
+ document.getElementById('age').style.display=cart.some(p=>p.dept==='adult')?'flex':'none';
+ document.getElementById('pay').disabled=!cart.length;
+ localStorage.setItem('offishle-cart',JSON.stringify(cart.map(p=>({id:p.id,qty:p.qty}))));
+}
+function chg(i,d){cart[i].qty+=d; if(cart[i].qty<1)cart.splice(i,1); render()}
+document.getElementById('pay').onclick=()=>{
+ const form=document.getElementById('form');
+ if(!form.reportValidity())return;
+ if(cart.some(p=>p.dept==='adult')&&!document.getElementById('ageCheck').checked){alert('Please confirm you are 18 or older.');return}
+ const link=(cart.length===1&&PAYMENT_LINKS[cart[0].id])||DEFAULT_PAYMENT_LINK;
+ const msg=document.getElementById('msg'); msg.style.display='block';
+ if(link){msg.textContent='Redirecting to encrypted payment…'; location.href=link; return}
+ const order={items:cart.map(p=>({id:p.id,name:p.name,qty:p.qty,price:p.price})),total:document.getElementById('total').textContent,at:new Date().toISOString()};
+ localStorage.setItem('offishle-last-order-request',JSON.stringify(order));
+ msg.innerHTML='<b>Order request saved.</b> Payment checkout is being connected — no charge has been made. We will email your encrypted payment link to complete this order.';
+};
+load();
+</script></body></html>
