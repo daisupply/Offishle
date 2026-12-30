@@ -75,7 +75,7 @@ function render(){
    <a class="card" href="https://www.tiktok.com/shop/pdp/${p.id}" target="_blank" rel="noopener">
     <div class="ph">${p.img?`<img loading="lazy" src="${p.img}" alt="">`:'<span>OFF ISHLE</span>'}</div>
     <div class="meta"><div class="dept-tag">${p.dept} / ${p.sub}</div><div class="name">${p.name}</div>
-    <div class="row"><span class="price">${p.priceLabel?'$'+p.priceLabel:'$'+p.price.toFixed(2)}</span><span class="buy">Buy ${arrow}</span></div></div>
+    <div class="row"><span class="price">${p.priceLabel?'$'+p.priceLabel:'$'+p.price.toFixed(2)}</span><span class="buy">${p.soldOut?'Sold out':'Buy '+arrow}</span></div></div>
    </a>`).join(''):'<div class="empty">'+(dept==='kids'?'kids coming soon':'nothing here rn')+'</div>';
 }
 q.oninput=render;sort.onchange=render;
