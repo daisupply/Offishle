@@ -28,3 +28,10 @@ cards or customer data.
 ## Deploy
 Any static host: upload this folder. Point the domain (e.g. offishle.com)
 at it, put the link in the TikTok bio.
+
+## Deploy on Render (free)
+1. render.com → New → Blueprint → connect GitHub repo `daisupply/Offishle`.
+2. Render reads `render.yaml` automatically. Apply / Deploy.
+3. Wait for "Live", open the `off-ishle.onrender.com` URL.
+Free tier sleeps after inactivity (first load ~30-60s). GitHub Pages version keeps working either way.
+Dynamic later: `/api/catalog` is live; `/api/orders` returns 501 until a payment provider + database are connected.

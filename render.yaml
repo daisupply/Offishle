@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: off-ishle
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Add these in Render dashboard when payment provider is approved:
+      # - key: STRIPE_SECRET_KEY
+      #   sync: false
+      # - key: DATABASE_URL
+      #   sync: false
