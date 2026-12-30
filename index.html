@@ -58,15 +58,15 @@ footer{padding:44px 20px 54px;text-align:center;color:#888;font-size:11px;letter
 <script>
 let products=[],dept='all',sub='all';
 const grid=document.getElementById('grid'),q=document.getElementById('q'),sort=document.getElementById('sort');
-const DEPTS=[['all','all'],['men','men'],['women','women'],['kids','kids'],['unisex','unisex'],['home','home'],['car','car'],['pets','pets']];
+const DEPTS=[['all','all'],['luxury','luxury'],['men','men'],['women','women'],['kids','kids'],['unisex','unisex'],['home','home'],['car','car'],['pets','pets']];
 const arrow='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M9 7h8v8"/></svg>';
 function chips(el,items,cur,fn){el.innerHTML=items.map(([v,l])=>`<button class="chip ${v===cur?'on':''}" data-v="${v}">${l}</button>`).join('');el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>fn(c.dataset.v));}
 function render(){
   chips(document.getElementById('depts'),DEPTS,dept,v=>{dept=v;sub='all';render()});
-  const subs=[...new Set(products.filter(p=>dept==='all'||p.dept===dept).map(p=>p.sub))].sort();
+  const subs=[...new Set(products.filter(p=>dept==='all'||(dept==='luxury'?p.luxury:p.dept===dept)).map(p=>p.sub))].sort();
   chips(document.getElementById('subs'),[['all','all types'],...subs.map(x=>[x,x])],sub,v=>{sub=v;render()});
   const s=q.value.trim().toLowerCase();
-  let list=products.filter(p=>(dept==='all'||p.dept===dept)&&(sub==='all'||p.sub===sub)&&(p.name+' '+p.dept+' '+p.sub).toLowerCase().includes(s));
+  let list=products.filter(p=>(dept==='all'||(dept==='luxury'?p.luxury:p.dept===dept))&&(sub==='all'||p.sub===sub)&&(p.name+' '+p.dept+' '+p.sub).toLowerCase().includes(s));
   if(sort.value==='low')list.sort((a,b)=>a.price-b.price);
   if(sort.value==='high')list.sort((a,b)=>b.price-a.price);
   if(sort.value==='az')list.sort((a,b)=>a.name.localeCompare(b.name));
