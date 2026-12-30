@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="logo-seal.svg"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OFF ISHLE — Product</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.ttcdn-us.com https://*.ttcdn.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'">
 <style>
@@ -58,6 +58,16 @@ header{flex-wrap:wrap!important;row-gap:9px;padding:10px 14px 12px!important}
 .cart-btn{order:2;margin-left:auto}
 .nav{order:3;flex:1 1 100%;display:grid!important;grid-template-columns:1fr 1fr;gap:8px;margin-left:0!important}
 .nav a{text-align:center;padding:11px 6px!important;font-size:10px!important}
+}
+
+.tabbar{display:none}
+@media(max-width:700px){
+body{padding-bottom:76px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(251,247,239,.96);backdrop-filter:blur(14px);border-top:1px solid #ddd2bf;padding:7px 8px calc(7px + env(safe-area-inset-bottom))}
+.tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:#8a7a5c;text-decoration:none;font-size:9px;letter-spacing:.14em;text-transform:uppercase;padding:6px 2px;cursor:pointer;position:relative}
+.tabbar .on{color:#141210;font-weight:700}
+.tabbar .on:before{content:"";position:absolute;top:-7px;width:26px;height:2px;background:#a8842c}
+.tab-badge{position:absolute;top:0;right:calc(50% - 22px);background:#141210;color:#f6f1ea;font-size:9px;min-width:17px;height:17px;display:flex;align-items:center;justify-content:center;padding:0 4px}
 }
 </style></head><body>
 <header>
@@ -138,4 +148,12 @@ function drawCart(){const c=getCart();const n=c.reduce((a,x)=>a+x.qty,0);const b
  const sub=items.reduce((a,p)=>a+p.price*p.qty,0),ship=sub>=50||sub===0?0:4.99;
  document.getElementById('dtots').innerHTML=`<div class="dtot"><span>Subtotal</span><span>$${sub.toFixed(2)}</span></div><div class="dtot"><span>Shipping</span><span>${ship===0?'Free':'$'+ship.toFixed(2)}</span></div><div class="dtot grand"><span>Total</span><span>$${(sub+ship).toFixed(2)}</span></div>`}
 load();
-</script></body></html>
+</script>
+<nav class="tabbar" aria-label="App navigation">
+<a href="index.html" class="on"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+<a href="tiktok-shop.html"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16l-1.5 12h-13z"/><path d="M8 7a4 4 0 0 1 8 0"/></svg>TikTok</a>
+<button onclick="document.querySelector('input[type=search],.search input,input')?.focus();window.scrollTo({top:0,behavior:'smooth'})"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>Search</button>
+<button onclick="toggleCart(true)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>Cart<span class="tab-badge" id="tabCount" style="display:none">0</span></button>
+</nav>
+<script>setInterval(()=>{const c=JSON.parse(localStorage.getItem('offishle-cart')||'[]');const n=c.reduce((a,x)=>a+x.qty,0);const b=document.getElementById('tabCount');if(b){b.textContent=n;b.style.display=n?'flex':'none'}},600)</script>
+</body></html>
