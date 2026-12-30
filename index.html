@@ -180,4 +180,56 @@ function drawCart(){const c=getCart();const n=c.reduce((a,x)=>a+x.qty,0);const b
  document.getElementById('dtots').innerHTML=`<div class="dtot"><span>Subtotal</span><span>$${sub.toFixed(2)}</span></div><div class="dtot"><span>Shipping</span><span>${ship===0?'Free':'$'+ship.toFixed(2)}</span></div><div class="dtot grand"><span>Total</span><span>$${(sub+ship).toFixed(2)}</span></div>`}
 loadAll();
 </script>
+<style>
+.pmodal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:18px}
+.pmodal.open{display:flex}
+.pmodal .back{position:absolute;inset:0;background:rgba(20,18,16,.55);backdrop-filter:blur(4px)}
+.pmodal .sheet{position:relative;background:#fbf7ef;width:min(920px,100%);max-height:92dvh;overflow-y:auto;border:1px solid #ddd2bf;animation:pop .22s ease}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.pmodal .x{position:absolute;top:12px;right:12px;z-index:5;width:40px;height:40px;border:1px solid #141210;background:#fbf7ef;cursor:pointer;font-size:18px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr}@media(max-width:700px){.pmodal{padding:0;align-items:flex-end}.pmodal .sheet{max-height:94dvh}.pgrid{grid-template-columns:1fr}}
+.pph{position:relative;background:#fff}.pph img{width:100%;height:100%;min-height:320px;object-fit:cover;display:block}
+.ptag{position:absolute;top:14px;left:14px;background:#141210;color:#e8cf8f;padding:8px 12px;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+.pinfo{padding:30px 28px}
+.pdept{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#a8842c}
+.pinfo h2{font-family:Georgia,serif;font-weight:400;font-size:32px;line-height:1.15;margin:12px 0}
+.pprice{font-family:Georgia,serif;font-size:28px;margin:12px 0}
+.pdesc{line-height:1.8;color:#554a3a;font-size:14px}
+.pspecs{border-top:1px solid #ddd2bf;margin-top:20px}
+.pspec{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid #e5dac6;font-size:13px}
+.pspec span:first-child{letter-spacing:.16em;text-transform:uppercase;font-size:10px;color:#8a7a5c}
+.pcta{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.pbtn{flex:1;min-width:140px;padding:16px;border:1px solid #141210;background:#141210;color:#f6f1ea;letter-spacing:.18em;text-transform:uppercase;font-size:11px;cursor:pointer;text-align:center;text-decoration:none}
+.pbtn.ghost{background:transparent;color:#141210}
+.pfull{display:block;text-align:center;margin-top:14px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8a7a5c}
+</style>
+<div class="pmodal" id="pmodal" role="dialog" aria-modal="true">
+<div class="back" onclick="closeProduct()"></div>
+<div class="sheet"><button class="x" onclick="closeProduct()" aria-label="Close">×</button><div id="pcontent"></div></div>
+</div>
+<script>
+let PALL=null;
+const pesc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function pall(){if(PALL)return PALL;const[t,s]=await Promise.all([fetch('catalog.json').then(r=>r.json()),fetch('site-catalog.json').then(r=>r.json())]);PALL=[...t.products,...s.products];return PALL}
+function pmat(p){const n=p.name.toLowerCase();if(n.includes('925')||n.includes('sterling silver'))return'925 sterling silver';if(n.includes('s999'))return'S999 fine silver';if(n.includes('moissanite'))return'Moissanite';if(n.includes('titanium'))return'Implant-grade titanium';if(n.includes('leather'))return'Genuine leather';if(n.includes('silicone'))return'Silicone';if(n.includes('cotton'))return'Cotton';if(n.includes('denim'))return'Denim';return'See product name / supplier specification'}
+function pdesc(p){if(p.dept==='adult')return`A discreet ${p.sub.replace(/s$/,'')} in body-conscious silicone, from the OFF ISHLE adult wellness collection. Plain, unmarked packaging. 18+ only.`;if(p.luxury)return`OFF ISHLE Luxury — real materials only, no fake claims. Selected for quality first: honest material and a clean finish.`;return`${p.name} — from the OFF ISHLE ${p.dept} collection. Real usefulness, honest materials, no fake-luxury markup.`}
+async function openProduct(id){const all=await pall();const p=all.find(x=>String(x.id)===String(id));if(!p)return;const site=p.source==='site';
+ document.getElementById('pcontent').innerHTML=`<div class="pgrid">
+ <div class="pph">${p.luxury?'<span class="ptag">Luxury</span>':site?`<span class="ptag">${p.dept==='adult'?'18+ Site Exclusive':'Site Exclusive'}</span>`:''}<img src="${p.img}" alt=""></div>
+ <div class="pinfo"><div class="pdept">${pesc(p.dept)} / ${pesc(p.sub)}${site?' / Site Exclusive':' / TikTok Shop'}</div>
+ <h2>${pesc(p.name)}</h2><div class="pprice">$${p.price.toFixed(2)}</div><p class="pdesc">${pdesc(p)}</p>
+ <div class="pspecs">
+ <div class="pspec"><span>Material</span><span>${pmat(p)}</span></div>
+ <div class="pspec"><span>Availability</span><span>${p.soldOut?'Sold out':site?'Site-exclusive order':'Live on TikTok Shop'}</span></div>
+ <div class="pspec"><span>Shipping</span><span>${site?'$4.99 · free $50+ · tracking':'TikTok Shop checkout'}</span></div>
+ <div class="pspec"><span>Packaging</span><span>${p.dept==='adult'?'Plain, discreet, unmarked':'Standard'}</span></div>
+ <div class="pspec"><span>Payment</span><span>${site?'Encrypted hosted checkout':'TikTok Shop checkout'}</span></div></div>
+ <div class="pcta">${site?`<button class="pbtn" onclick="addCart(event,'${p.id}')">Add to cart</button><a class="pbtn ghost" href="checkout.html?item=${p.id}">Buy now</a>`:`<a class="pbtn" href="https://www.tiktok.com/shop/pdp/${p.id}" target="_blank" rel="noopener">Buy on TikTok</a>`}</div>
+ <a class="pfull" href="product.html?id=${p.id}">Full product page</a>
+ </div></div>`;
+ document.getElementById('pmodal').classList.add('open');document.body.style.overflow='hidden';}
+function closeProduct(){document.getElementById('pmodal').classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProduct()});
+document.addEventListener('click',e=>{const card=e.target.closest('.card');if(!card||e.target.closest('.add-cart'))return;const href=card.getAttribute('href')||'';let id=null;const m=href.match(/[?&]id=([^&]+)/)||href.match(/pdp\/(\d+)/)||href.match(/item=([^&]+)/);if(m)id=decodeURIComponent(m[1]);if(id){e.preventDefault();openProduct(id)}});
+</script>
 </body></html>
