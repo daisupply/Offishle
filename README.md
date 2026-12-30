@@ -35,3 +35,12 @@ at it, put the link in the TikTok bio.
 3. Wait for "Live", open the `off-ishle.onrender.com` URL.
 Free tier sleeps after inactivity (first load ~30-60s). GitHub Pages version keeps working either way.
 Dynamic later: `/api/catalog` is live; `/api/orders` returns 501 until a payment provider + database are connected.
+
+## Run on your PC + sync with 6ixNetworks
+1. Put this folder next to your `6ixnetworks` folder.
+2. Double-click `start-all.bat` — OFF ISHLE on http://localhost:3001, 6ixNetworks as usual.
+   Or `start-pc.bat` for the shop alone.
+3. Public link: in Cloudflare Tunnel (same sixhome tunnel), add public hostname
+   `shop.usareme.site` -> `http://localhost:3001`. Then link it from 6ixNetworks.
+4. Sync updates: `node sync-catalog.mjs` (git pull) then restart. Catalog changes
+   pushed to GitHub flow to PC, Render, and GitHub Pages from the same repo.
