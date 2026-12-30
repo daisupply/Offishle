@@ -143,8 +143,8 @@ function render(){
   if(sort.value==='high')list.sort((a,b)=>b.price-a.price);
   if(sort.value==='az')list.sort((a,b)=>a.name.localeCompare(b.name));
   document.getElementById('count').textContent=list.length+' products';
-  grid.innerHTML=list.length?list.map(p=>{const site=p.source==='site';const href=site?('checkout.html?item='+p.id):`https://www.tiktok.com/shop/pdp/${p.id}`;return `
-   <a class="card" href="${href}" target="${site?'_self':'_blank'}" rel="noopener" aria-label="${site?'Checkout':'Buy'} ${p.name}">
+  grid.innerHTML=list.length?list.map(p=>{const site=p.source==='site';const href='product.html?id='+p.id;return `
+   <a class="card" href="${href}" target="_self" rel="noopener" aria-label="${site?'Checkout':'Buy'} ${p.name}">
     <div class="ph">${p.luxury?'<span class="lux-tag">Luxury</span>':''}${site?'<span class="site-tag">'+(p.dept==='adult'?'18+ Site Exclusive':'Site Exclusive')+'</span>':''}${p.soldOut?'<span class="sold-tag">Sold out</span>':''}${p.img?`<img loading="lazy" src="${p.img}" alt="">`:'<span>OFF ISHLE</span>'}${site?`<button class="add-cart" onclick="addCart(event,'${p.id}')">Add to cart</button>`:''}</div>
     <div class="meta"><div class="dept-tag">${p.dept} / ${p.sub}${site?' / request drop':''}</div><div class="name">${p.name}</div>
     <div class="row"><span class="price">${p.priceLabel?'$'+p.priceLabel:'$'+p.price.toFixed(2)}</span><span class="buy${p.soldOut?' out':''}">${p.soldOut?'Sold out':(site?'Request ':'Buy ')+arrow}</span></div></div>
