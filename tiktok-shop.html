@@ -135,7 +135,7 @@ function chips(el,items,cur,fn){el.innerHTML=items.map(([v,l])=>`<button class="
 const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'60px'}):null;
 function render(){
   chips(document.getElementById('depts'),DEPTS,dept,v=>{dept=v;sub='all';render()});
-  const subs=[...new Set(products.filter(p=>dept==='all'||(dept==='luxury'?p.luxury:p.dept===dept)).map(p=>p.sub))].sort();
+  const subs=[...new Set(products.filter(p=>(dept==='all'?(p.dept!=='adult'&&p.dept!=='smoke'):(dept==='luxury'?(p.luxury&&p.dept!=='adult'&&p.dept!=='smoke'):p.dept===dept))).map(p=>p.sub))].sort();
   chips(document.getElementById('subs'),[['all','all types'],...subs.map(x=>[x,x])],sub,v=>{sub=v;render()});
   const s=q.value.trim().toLowerCase();
   let list=products.filter(p=>(dept==='all'||(dept==='luxury'?p.luxury:p.dept===dept))&&(sub==='all'||p.sub===sub)&&(p.name+' '+p.dept+' '+p.sub).toLowerCase().includes(s));
