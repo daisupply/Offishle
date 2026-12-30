@@ -1,0 +1,350 @@
+{
+  "products": [
+    {
+      "cat": "home",
+      "id": "1733023954917167370",
+      "img": "img/1733023954917167370.webp",
+      "name": "Crochet Bouquet Flower Blanket",
+      "price": 29.99
+    },
+    {
+      "cat": "home",
+      "id": "1733023684224717066",
+      "img": "img/1733023684224717066.webp",
+      "name": "Mesh Laundry Bag for Shapewear & Underwear",
+      "price": 9.99
+    },
+    {
+      "cat": "home",
+      "id": "1733023741684977930",
+      "img": "img/1733023741684977930.webp",
+      "name": "TPR Floor Drain Cover — Anti-Odor Seal",
+      "price": 9.99
+    },
+    {
+      "cat": "car",
+      "id": "1733023915755147530",
+      "img": "img/1733023915755147530.webp",
+      "name": "Car Sun-Visor Glasses Clip",
+      "price": 9.99
+    },
+    {
+      "cat": "home",
+      "id": "1733023945044037898",
+      "img": "img/1733023945044037898.webp",
+      "name": "Multifunctional Jar & Bottle Opener",
+      "price": 9.99
+    },
+    {
+      "cat": "car",
+      "id": "1733023914817851658",
+      "img": "img/1733023914817851658.webp",
+      "name": "Memory Foam Car Headrest Pillow",
+      "price": 14.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1733023947015950602",
+      "img": "img/1733023947015950602.webp",
+      "name": "Knit Ear-Flap Beanie with Gloves Set",
+      "price": 14.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1733024004673147146",
+      "img": "img/1733024004673147146.webp",
+      "name": "Men's Corduroy Quarter-Zip Pullover",
+      "price": 24.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1733023992150135050",
+      "img": "img/1733023992150135050.webp",
+      "name": "Women's Hoodie + Trousers Matching Set",
+      "price": 29.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1733024006954520842",
+      "img": "img/1733024006954520842.webp",
+      "name": "Women's Oversized Button Hoodie",
+      "price": 19.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1733024003278934282",
+      "img": "img/1733024003278934282.webp",
+      "name": "Men's Baggy Cargo Trousers",
+      "price": 24.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1733024006193189130",
+      "img": "img/1733024006193189130.webp",
+      "name": "Women's Waffle-Knit Hooded Sweater",
+      "price": 19.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1733023995856064778",
+      "img": "img/1733023995856064778.webp",
+      "name": "Women's Cargo Denim Trousers",
+      "price": 24.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1733024024232497418",
+      "img": "img/1733024024232497418.webp",
+      "name": "Men's Crewneck Sweater",
+      "price": 19.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1733024299668443402",
+      "img": "img/1733024299668443402.webp",
+      "name": "Zenana Collared Button Down Cardigan Sweater",
+      "price": 36.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1733024335429406986",
+      "img": "img/1733024335429406986.webp",
+      "name": "BiBi Leopard Patterned Ruffled Detail Button Cardigan",
+      "price": 57.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1733024168660046530",
+      "img": "img/1733024168660046530.webp",
+      "name": "Zenana Scuba Full Zip Cropped Jacket with Pockets",
+      "price": 43.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1733024131822486018",
+      "img": "img/1733024131822486018.webp",
+      "name": "Zenana Boat Neck Balloon Sleeve Sweater",
+      "price": 48.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1733023760330322946",
+      "img": "img/1733023760330322946.webp",
+      "name": "RISEN Basic Denim Jacket with Hoodie",
+      "price": 90.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1733023626950419250",
+      "img": "img/1733023626950419250.webp",
+      "name": "Zenana Stitch Detailed Oversize Sweater",
+      "price": 43.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1733023578145095938",
+      "img": "img/1733023578145095938.webp",
+      "name": "Zenana Lightweight Wool Blend Striped Round Neck Sweater",
+      "price": 34.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1733023469823195010",
+      "img": "img/1733023469823195010.webp",
+      "name": "Zenana Side Slit Oversized Cropped Sweater",
+      "price": 51.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1733023401220495650",
+      "img": "img/1733023401220495650.webp",
+      "name": "Zenana Viscose Ribbed Round Neck Sweater",
+      "price": 27.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1733023340225625730",
+      "img": "img/1733023340225625730.webp",
+      "name": "Umgee Brushed Rib Long Sleeve Top",
+      "price": 42.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1732297692698678534",
+      "img": "img/1732297692698678534.webp",
+      "name": "Long hooded sweatshirt",
+      "price": 50.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1732297889678385158",
+      "img": "img/1732297889678385158.webp",
+      "name": "Hoodie Sweatpants Suit",
+      "price": 49.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1732279678848168838",
+      "img": "img/1732279678848168838.webp",
+      "name": "Plus Size Hooded Fleece Lined Winter Coat",
+      "price": 44.99,
+      "priceLabel": "44.99–49.99"
+    },
+    {
+      "cat": "clothing",
+      "id": "1732297955197063578",
+      "img": "img/1732297955197063578.webp",
+      "name": "Mens Cotton Shorts",
+      "price": 38.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1732279645262603398",
+      "img": "img/1732279645262603398.webp",
+      "name": "Mens Hooded Zip Up Jacket",
+      "price": 47.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1732279611677037958",
+      "img": "img/1732279611677037958.webp",
+      "name": "Men's Hooded Sweatshirt — 2025 New",
+      "price": 37.99,
+      "priceLabel": "37.99–42.99"
+    },
+    {
+      "cat": "clothing",
+      "id": "1732279578091472518",
+      "img": "img/1732279578091472518.webp",
+      "name": "Mens Letter Print Hooded Sweatshirt",
+      "price": 37.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1732279510920330758",
+      "img": "img/1732279510920330758.webp",
+      "name": "Mens Casual Loose",
+      "price": 38.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1732279477334765318",
+      "img": "img/1732279477334765318.webp",
+      "name": "Mens Cargo Pants Loose",
+      "price": 36.99,
+      "priceLabel": "36.99–39.99"
+    },
+    {
+      "cat": "clothing",
+      "id": "1732279443749200158",
+      "img": "img/1732279443749200158.webp",
+      "name": "Mens Pants Drawstring",
+      "price": 38.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1732279376578074638",
+      "img": "img/1732279376578074638.webp",
+      "name": "Mens Hooded Zip-Up Letter",
+      "price": 46.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1732279410163637378",
+      "img": "img/1732279410163637378.webp",
+      "name": "Mens Loose-Fit Hooded Zip",
+      "price": 43.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1733023799495394050",
+      "img": "img/1733023799495394050.webp",
+      "name": "BiBi Printed Washed Denim Jacket With Pocket",
+      "price": 80.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1733023707510553730",
+      "img": "img/1733023707510553730.webp",
+      "name": "Zenana Hollow Out Long Sleeve Sweater",
+      "price": 41.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1732297793775833366",
+      "img": "img/1732297793775833366.webp",
+      "name": "Hoodie Zip Jacket Two-piece Set",
+      "price": 30,
+      "priceLabel": "30.00–50.00"
+    },
+    {
+      "cat": "clothing",
+      "id": "1732279817147716162",
+      "img": "img/1732279817147716162.webp",
+      "name": "Large Pocket Cargo Jacket Outdoor Tactical Windbreaker",
+      "price": 46.49,
+      "priceLabel": "46.49–46.99"
+    },
+    {
+      "cat": "clothing",
+      "id": "1732297759778375214",
+      "img": "img/1732297759778375214.webp",
+      "name": "Casual Men's Hooded Sweatshirt",
+      "price": 38.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1732297726192911110",
+      "img": "img/1732297726192911110.webp",
+      "name": "Waffle Knit Drawstring Hooded Top",
+      "price": 36.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1732279779594867718",
+      "img": "img/1732279779594867718.webp",
+      "name": "Corduroy fleece-lined hooded jacket",
+      "price": 45.99,
+      "priceLabel": "45.99–50.99"
+    },
+    {
+      "cat": "clothing",
+      "id": "1732279746009302278",
+      "img": "img/1732279746009302278.webp",
+      "name": "Multi-pocket cargo pants",
+      "price": 38.99,
+      "priceLabel": "38.99–43.99"
+    },
+    {
+      "cat": "car",
+      "id": "1732297856926123238",
+      "img": "img/1732297856926123238.webp",
+      "name": "Car glasses sunglasses",
+      "price": 6.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1732297922441724938",
+      "img": "img/1732297922441724938.webp",
+      "name": "3D Digital Printed Hooded Sweatshirt",
+      "price": 33.99
+    },
+    {
+      "cat": "clothing",
+      "id": "1732279712423734278",
+      "img": "img/1732279712423734278.webp",
+      "name": "Women's Plaid Flannel Hooded Jacket Coat",
+      "price": 37.99,
+      "priceLabel": "37.99–42.99"
+    },
+    {
+      "cat": "clothing",
+      "id": "1732297990282600938",
+      "img": "img/1732297990282600938.webp",
+      "name": "Mens Cargo Shorts Summer",
+      "price": 38.99
+    }
+  ],
+  "shop": "OFF ISHLE",
+  "syncedAt": "2026-12-30T05:49:21.709Z"
+}
