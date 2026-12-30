@@ -1,11 +1,16 @@
 # OFF ISHLE shop site
 
-Static catalog site. Every product card links to the exact TikTok Shop product
-page (`tiktok.com/shop/pdp/{id}`); checkout, payment and returns happen on
-TikTok Shop — this site never touches cards or customer data.
+Static catalog site with two pages:
+- `index.html` — main shop: site-exclusive request drops plus the TikTok catalog.
+- `tiktok-shop.html` — synced TikTok Shop catalog only; every card links to the
+  exact TikTok Shop product page (`tiktok.com/shop/pdp/{id}`).
+Site exclusives are not fake checkout listings: customers request the drop and
+availability/payment are confirmed before any sale. This site never touches
+cards or customer data.
 
 ## Sync
-- `catalog.json` is the single source: id, name, price, category, image.
+- `catalog.json` is the TikTok Shop source; `site-catalog.json` holds site-only
+  variety beyond TikTok listing limits.
 - To sync: compare against Seller Center > Manage Products, update
   prices/add new IDs, set `syncedAt`, redeploy. `node sync.mjs` stamps the
   sync time and lists products missing images.
