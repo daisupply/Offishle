@@ -138,12 +138,12 @@ body{padding-bottom:76px}
 <nav class="bar depts" id="depts"></nav>
 <nav class="bar subs" id="subs"></nav>
 <div class="count" id="count"></div>
-<main class="grid" id="grid"></main>
+<main class="grid" id="grid"></main><button class="loadmore" id="loadmore-btn" onclick="window.__limit=(window.__limit||60)+60;render()">Load more</button>
 </div>
 <footer><div class="f-logo">OFF <em>Ishle</em></div><div class="rule"></div>
 <p>OFF ISHLE · Minnesota, USA<br>TikTok orders handled by TikTok Shop · Site exclusives check out securely on this site<br><span id="sync"></span></p><img class="sixmark foot" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADwCAYAAAA+VemSAAANMUlEQVR42u3dfWyV5R3G8esub0UsqzbYgTp01WGYjqSRGWu7dIqazsbJmF2EYHTolPk2FJ3Et4gCjuiYINPAcMKEZBOSGZQN49TNQRADERVF5c0XtDi0FlCoQK/9wZlOJ4PS82vPab+fv+E5D9dzLn7nPOec+5YAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPic7UNsj7U9z3YXEgHyp7y1tp/35y4gFSD3i3uS7QX+X6/b7k1CQG4Wt4/tyba3et9uISkgt4rbzfalttd7/xpsl5EakBvlPcP2P9wyD5Mc0L7F/ZbtObZ3u+V22a4mRaDti1ts+xbbH7p1ltjuRqJA2xS3wPYI2686e0aRLBBf3krbTzj7NtouIWEgrrzJ9mzHuYuUgdgSf9P2B0EF3mZ7ICljXwqIoHVSSuslTQk6/KGS7iBlIHYK97a9JmgKN9uuIWUgtsR1ge+FV9guJGUgrsBdbD8ZWOKrSBmILfFg2zuDCvyu7b6kjP/GTawsSik9L+mhoMP3lXQTKQOxU/hI2/VBU3iH7XJSBhM4bgpvkjQ56PCFku60zXUDAqdwL9urAm9oDSNlILbEtZnPcCOstl1EykBcgZPtRwOn8I2kDMSW+ETb24MKvMV2f1Lu3LgZEiil9LKkGUGHL5F0GykDsVP4CNtvB03hT21XkDIQW+LLAt8L/912V1IG4grcw/bywBKPJGUgtsRnHOQqlQdire3DSLnz4SZWG0kp/U3S/KDDl0m6lpSB2Cl8vO3GoCncaPt4UmYCI24KvyFpatDhe4vld4DwKXxY5j1rhN22zyBlILbEIwPvSC+33YOUgbgCd7X9dGCJLyNlILbEFZlvUkV42/YRpNzxcROrnaSUlkqK2kr0KEn8WgkInsL9M78qirDd9ndImQmMuCn8pqS7gw7fS9IE24mkgbgpXJRZYSNqV4daUgZiSzws8I70Ktu9SBmIK3CB7UWBJeZ70kBwicsz6z5H2Gz7KFLueLiJlSNSSislzQo6/BGSbiZlIHYK983sgRRhp+3BpAzElvjqwPfCT9ruQspAXIF72l4ZWOKfkDIQW+KawF0dXrfdm5SB2BIvCJzC3NACggs80Pa2oAJ/aLuMlPMfHyPlqJTSK5LuDzr8YWJXByB8CpfY3hg0hXfZ/h4pA7ElHhX4XniJ7W6kDMQVuFumaFEuJmUgtsTVmZe8ETbaLiHl/MRNrDyQUnpG0h+DDt9f0lhSBmKncJnthqApvNX2QFJmAiNuCq+TdG/Q4YskjSdlIHYKF9XX178aNIX32K4hZSCuwIVVVVUvLlkSdlN6he1CkgZiCjxm6dKlPvvss71rV9RNaV9B0kD2y9vPdr1tjxo1yrNmzYoq8Lu2+5I4kN0C//Y/DduwYYMrKiq8ZUvUmvCeSuJA9sp7cmZJnM9MmDDBN9xwQ1SBd9guJ3mg9eXtYvuJLzds27Ztrqqq8urVUWvCexG7OgCtL3Ddvhr2yCOPuK6uLvBr0v4RVwA4+PIW2d7n577Nzc0eOnSoH3vssagCr7Z9KFcCOLgC37zfD25XrHB1dbU/+eSTqBKzTWkO46uUuVveYyWN2d+fKy8v16BBg3T//VGLd2is7f5cEaBlBX7oQEdkfX29Tz31VG/atClqCv+OKwIceHmrWvr732nTpnn06NFRBf7UdgVXBth/ebvZfrbF+6bs3OkhQ4b4ueeeiyrx07a7coWA/1/giw62YYsXL3Ztba13794dVeIRXCFg3+U93Pb61jRs+PDhnjt3blSB19ou5koBX13gia1t2Jo1a1xZWenGxsaoEvPD/xzCx0i5U94TJF3Z2uMMGDBA1dXVmjJlStSpXmP7eK4Y8MUCz8/WiGxoaHBlZaXXrl0bNYXnccWAz8t7VmZJm6yZM2eOR44c6ebmkE0Od9s+gysHymsX2n4+6w3bvdtDhw718uXLo6bwMtvduYLo7AX+eVTDNmzY8NjmzZv/EPhrpcu4gu2L33u2b3m/LmmFpH4Bh98p6buSGiS9JKk44DHekVSeUvoXV7N9cBe6fY0LKq8kzUopvZRSekfSr4Me4yhJv+QyojNO30G2o34D+IWF6Wz3tv160GN9bPtErig6U3mT7ccD35te9RWPeUHg4z3K8jvoTAU+L7BMX7k4u+2umR8kRGi2XcuVRWco76G2X26P7VFsn2q7KeixX7DdkyuMjl7g6wOn7/wDePyZgY8/hiuMjlzeb9h+vz23CLXd33bUivD1to/kSrcdPkZqW7dK6hN07OkppVf294dSSm9KujvoHEol3cJlRkecvqcEvv/cYLukBedSlFkyNsJO2ydzxdGRytvV9lOB7z0vOohzGhZ4Pk/Y7sKVR0cpcORnsM/a7nYQ51Rge3HgedVx5dERylts+43A1SIrW3Fug7+8aVoWvWq7iGcAN7Hy3S8kHRd07LkppX8e7F9OKT0v6cGgcztB0jVcfuTz9D3OdkPQhNti+5gsnONnG4cH+CCzwwSYwHlpvGJ+xidJd6eUNrb2ICmldyVNDjrHwyXdztMA+Th9v9/S3RVauGtgURbPtZftl4LOdZftKp4RyKfyds8sORNlWMA5n5v5UULO3CkH2qvAlwSWd5HtgoBzTrYX5tJn1UB7lLeP7beCSrDDdnnguUcuMtCib4uBm1jt5XpJRwcde2ZKaWXUiaeUVkmaGXT4YySN5emBXJ6+J9neHjTB3rFd2gb/hiNsvx34i6kBPFOy+J8uEWT1yf9nST/M9nF37NihrVu3XldaWnpfG7xq2rNs2bKrli1bdo/t7L7cKyjQunXr/lJVVXXp+eef39SBnwo7U0rb2+KB2O81e+X9gaRzQ16TX3+9Kioqrho+fPjlbfFv6dOnT7f33nsv5NilpaU1NTU1L0pq7sBPhzmSrqMV+VPenpklZbJuyZIlHjJkiJuamoy8MbOtnnvcxMqOn0kalPXXsnv2aOLEiRo3bpy6d2cXkzzSTIHzZ/r2094F2rNu7ty5Kikp0emnn07Q4D1wkJu0dymZrProo480Y8YMzZ49m4TBBA6avidL+mnEse+55x6deeaZKisrI2gwgQPKWyBpgqTCbB/7tdde0zPPPKPHH3+coMEEDjJU0lkRB77jjjt0xRVXqHfv3qQMChwwfYsk3Rlx7MWLF6uxsVF1dSwpBV5CR7lSe5eMyaqmpiZNnjxZd911lwoK+L8VTOCI6Xusgr6UP3PmTA0YMECDBw8maDCBg9yqvUvFZNXmzZs1b948zZ8/n4TBBA6avpWSRkQce9KkSaqrq1O/fv0IGhQ4oLxdJU2UlPWlYVauXKlVq1bp8ssvJ2hQ4CAjJFUF/Meg8ePHa+zYsSosLCRlUOCAkh0u6baIYy9YsEA9evTQOeecQ9BoMW5iHZgxkrK+QPn27ds1depUPfDAAyQMJnDQ9A3bImTatGk67bTTNHDgQIIGEzjI7ZKyvknX+vXrtWjRIi1cuJCEO55EgXNj+p4l6ccRx54+fbouvPDCpuLiYpN0h/MpBW7/8vbQ3u87h7zNqKmpuWbQoEF/lUSBO55GImj/Ao8OXDPpqYjdFQDsLW+p7U1B5W2yfQopIxuYAl9tnKSo7zTOSSk9R8RAzPSN3B9oi+3+pAwmcEx5k/beuOoZ9BC/Sim9SdJATIHPC7xxtdr2oaQMxJT3kMBd6kM25QbweYGvCyzvYj42AuLKe5Tt9/NxU250bkyFvW6V1Cfo2A9GbsoNdPbpe0rmyxUR6jN7JwEIKG8X208Gvve9hpSBuAJfEFjeF2z3JGUgprxfs/16UHmbbdeSMqJ15ptYYyQdH3TshZLYmQwImr5lthuCpu922yeSMpjAcW6XVBx07BkppZd5agEx07fa9q6g6bvJdikpAzHl7W57aeCd59GkDMQV+JLA8i7PrKMFIKC8JbY3BpV3T2YFSwBBBZ4cOH3ZExQILO+3bW8LKu/WzO4NQJvrLB8j3SkpajWM6SmlNTyVgJjpW5P5amOEjbZLSBmIKW9P2ysD3/teTMpAXIGvDizvEtvdSBmIKW9f2+8GlXeX7WpSBuIKfF/g9H2YhIG48pZnFpOL0GC7jJSRCwo6YHkLJE2SVBj0EPemlNbx1AFiCjws8KXzWtvFpAzElLcos4VJlBGkDMQV+MbA8j5tuyspAzHlPSazfWeET21XkDIQV+DfB07fB0kYiCvvaZkpyabcQJ6Vt7vtZYHT90ZSRq7qCJ8DW9IcSW8GHHuNpOk8TYD4SVyaWXVjK5tyA/lb5JNsP8Km3EB+F7k2s1LkwdhpezApAu1b4p62r7T9VgsL/ADpAblT5H62f2P74wPclPtIUgNyr8jlth/dT4GvJSkgt4t87j7WynrJdi8SAnK/xL1sX/ulZXfOJRkgv4p8tO0Ztv9kO5EIkJ9F7k4KAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADkl38DIFqO8nLOmaAAAAAASUVORK5CYII=" alt="six symbol"></footer>
 <script>
-let products=[],dept='all',sub='all';
+let products=[],dept='all',sub='all';window.__limit=60;
 const grid=document.getElementById('grid'),q=document.getElementById('q'),sort=document.getElementById('sort');
 const DEPTS=[['all','all'],['luxury','luxury'],['adult','adult 18+'],['smoke','smoke 21+'],['men','men'],['women','women'],['kids','kids'],['unisex','unisex'],['home','home'],['car','car'],['pets','pets']];
 const arrow='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M9 7h8v8"/></svg>';
@@ -162,8 +162,10 @@ function render(){
   if(sort.value==='low')list.sort((a,b)=>a.price-b.price);
   if(sort.value==='high')list.sort((a,b)=>b.price-a.price);
   if(sort.value==='az')list.sort((a,b)=>a.name.localeCompare(b.name));
+  if(sort.value==='newest')list.reverse();
+  const pf=document.getElementById('pricef');if(pf&&pf.value!=='0'){const v=+pf.value;list=list.filter(p=>v===101?p.price>=100:p.price<v)}
   document.getElementById('count').textContent=list.length+' products';
-  grid.innerHTML=list.length?list.map(p=>{const site=p.source==='site';const href='product.html?id='+p.id;return `
+  grid.innerHTML=list.length?list.slice(0,window.__limit||60).map(p=>{const site=p.source==='site';const href='product.html?id='+p.id;return `
    <a class="card" href="${href}" target="_self" rel="noopener" aria-label="${site?'Checkout':'Buy'} ${p.name}">
     <div class="ph">${p.luxury?'<span class="lux-tag">Luxury</span>':''}${site?'<span class="site-tag">'+(p.dept==='adult'?'18+ Site Exclusive':p.dept==='smoke'?'21+ Site Exclusive':'Site Exclusive')+'</span>':''}${p.soldOut?'<span class="sold-tag">Sold out</span>':''}${p.img?`<img loading="lazy" src="${p.img}" alt="">`:'<span>OFF ISHLE</span>'}${site?`<button class="add-cart" onclick="addCart(event,'${p.id}')">Add to cart</button>`:''}</div>
     <div class="meta"><div class="dept-tag">${p.dept} / ${p.sub}${site?' / site exclusive':''}</div><div class="name">${p.name}</div>
@@ -171,7 +173,7 @@ function render(){
    </a>`}).join(''):'<div class="empty">nothing here rn</div>';
   grid.querySelectorAll('.card').forEach((c,i)=>{if(io){c.style.transitionDelay=(i%8)*40+'ms';io.observe(c)}else c.classList.add('in')});
 }
-q.oninput=render;sort.onchange=render;
+q.oninput=()=>{window.__limit=60;render()};sort.onchange=()=>{window.__limit=60;render()};
 document.getElementById(MODE==='tiktok'?'nav-tiktok':'nav-main').classList.add('on');
 if(MODE==='tiktok'){document.title='OFF ISHLE — TikTok Shop';document.getElementById('eyebrow').textContent='TikTok Shop Collection';document.getElementById('hero-copy').innerHTML='The synced TikTok Shop catalog.<br>Every card opens its exact TikTok product page';document.getElementById('head-note').innerHTML='TikTok Shop<br>Secure TikTok checkout';document.getElementById('stat-right').textContent='PDP';document.getElementById('stat-right-label').textContent='Exact Product Links';}
 const loads=MODE==='tiktok'?[fetch('catalog.json').then(r=>r.json())]:[fetch('catalog.json').then(r=>r.json()),fetch('site-catalog.json').then(r=>r.ok?r.json():{products:[]}).catch(()=>({products:[]}))];
@@ -260,6 +262,118 @@ document.addEventListener('click',e=>{const card=e.target.closest('.card');if(!c
 <button onclick="toggleCart(true)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>Cart<span class="tab-badge" id="tabCount" style="display:none">0</span></button>
 </nav>
 <script>setInterval(()=>{const c=JSON.parse(localStorage.getItem('offishle-cart')||'[]');const n=c.reduce((a,x)=>a+x.qty,0);const b=document.getElementById('tabCount');if(b){b.textContent=n;b.style.display=n?'flex':'none'}},600)</script>
+<style>
+.announce{background:#141210;color:#e8dcc0;text-align:center;padding:9px 14px;font-size:10px;letter-spacing:.28em;text-transform:uppercase}
+.announce b{color:#c9a45c;font-weight:400}
+header{position:sticky;top:0;z-index:40}
+.hero{padding:44px 22px 30px!important}
+.hero h2{font-size:clamp(48px,10vw,104px)!important}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.cta{padding:16px 30px;border:1px solid #141210;background:#141210;color:#f6f1ea;letter-spacing:.22em;text-transform:uppercase;font-size:11px;cursor:pointer;text-decoration:none}
+.cta.ghost{background:transparent;color:#141210}
+.cta:hover{background:#a8842c;border-color:#a8842c;color:#fff}
+.rail-sec{max-width:1280px;margin:auto;padding:34px 22px 6px}
+.rail-sec h3{font-family:Georgia,serif;font-weight:400;font-size:30px;margin:0 0 4px}
+.rail-sec h3 em{color:#a8842c}
+.rail-sub{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#8a7a5f;margin-bottom:18px}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,230px);gap:16px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x mandatory}
+.rail .card{scroll-snap-align:start;opacity:1!important;transform:none!important}
+.trust{max-width:1280px;margin:44px auto 0;padding:0 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:#ddd2ba;border:1px solid #ddd2ba}
+.trust div{background:#fbf7ef;padding:26px 22px}
+.trust b{font-family:Georgia,serif;font-weight:400;font-size:19px;display:block;margin-bottom:8px}
+.trust p{color:#6f6250;font-size:13px;line-height:1.7;margin:0}
+.f-links{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.f-links a{color:#e8dcc0;font-size:10px;letter-spacing:.24em;text-transform:uppercase;text-decoration:none}
+.f-links a:hover{color:#c9a45c}
+.suggest{position:absolute;left:0;right:0;top:100%;background:#fffdf8;border:1px solid #ddd2ba;z-index:60;max-height:380px;overflow:auto;display:none}
+.suggest.open{display:block}
+.suggest a{display:flex;gap:12px;align-items:center;padding:10px 12px;text-decoration:none;color:#141210;border-bottom:1px solid #f0e8d6}
+.suggest img{width:44px;height:44px;object-fit:cover}
+.suggest small{color:#8a7a5f;display:block}
+.loadmore{display:block;margin:26px auto;padding:15px 42px;border:1px solid #141210;background:transparent;letter-spacing:.22em;text-transform:uppercase;font-size:11px;cursor:pointer}
+.wish-btn{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px;border:1px solid #ddd2ba;background:rgba(251,247,239,.92);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#141210}
+.wish-btn.on{color:#a8842c;border-color:#a8842c}
+.card .ph{position:relative}
+.price-sel{padding:12px;border:1px solid #ddd2ba;background:#fffdf8;font-size:13px}
+</style>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+// announcement + hero CTAs
+const ann=document.createElement('div');ann.className='announce';
+ann.innerHTML='New arrivals weekly <b>✦</b> Free site shipping $50+ <b>✦</b> Real silver. Real leather.';
+document.body.prepend(ann);
+const hero=$('.hero');
+if(hero){const row=document.createElement('div');row.className='cta-row';
+row.innerHTML='<a class="cta" href="#grid" id="cta-shop">Shop the Collection</a><a class="cta ghost" href="#new-arrivals">Explore New Arrivals</a>';
+const stats=hero.querySelector('.hero-stats');hero.insertBefore(row,stats||null);}
+// rails + trust placeholders
+const marquee=$('.marquee');
+const rails=document.createElement('div');
+rails.innerHTML='<section class="rail-sec" id="featured"><div class="rail-sub">Handpicked</div><h3>Featured <em>Luxury</em></h3><div class="rail" id="rail-featured"></div></section>'
++'<section class="rail-sec" id="new-arrivals"><div class="rail-sub">Just landed</div><h3>New <em>Arrivals</em></h3><div class="rail" id="rail-new"></div></section>'
++'<section class="rail-sec" id="recent-sec" style="display:none"><div class="rail-sub">Pick up where you left off</div><h3>Recently <em>Viewed</em></h3><div class="rail" id="rail-recent"></div></section>'
++'<section class="rail-sec" id="wish-sec" style="display:none"><div class="rail-sub">Saved for later</div><h3>Your <em>Wishlist</em></h3><div class="rail" id="rail-wish"></div></section>';
+if(marquee)marquee.after(rails);
+const trust=document.createElement('section');trust.className='trust';
+trust.innerHTML=[['Secure checkout','Card payments run through hosted, encrypted, PCI-compliant checkout. Card numbers never touch this site.'],
+['Honest materials','925 sterling silver means 925. Moissanite is labeled moissanite. Leather grades and synthetics are stated plainly.'],
+['Clear shipping','Site orders $4.99, free at $50+. TikTok Shop orders ship under TikTok Shop terms. Adult and smoke items ship discreet.'],
+['Real support','Questions about an order or a product? Reach us through TikTok Shop messages or the contact page.']]
+.map(x=>'<div><b>'+x[0]+'</b><p>'+x[1]+'</p></div>').join('');
+const foot=$('footer');if(foot){foot.before(trust);
+const links=document.createElement('nav');links.className='f-links';
+links.innerHTML='<a href="policies.html#about">About</a><a href="policies.html#contact">Contact</a><a href="policies.html#shipping">Shipping</a><a href="policies.html#returns">Returns</a><a href="policies.html#privacy">Privacy</a><a href="policies.html#terms">Terms</a><a href="policies.html#faq">FAQ</a><a href="tiktok-shop.html">TikTok Shop</a>';
+foot.appendChild(links);}
+// price filter + newest sort
+const sort=$('#sort');
+if(sort){sort.insertAdjacentHTML('beforeend','<option value="newest">newest</option>');
+const ps=document.createElement('select');ps.id='pricef';ps.className='price-sel';ps.setAttribute('aria-label','Price range');
+ps.innerHTML='<option value="0">any price</option><option value="25">under $25</option><option value="50">under $50</option><option value="100">under $100</option><option value="101">$100+</option>';
+sort.after(ps);ps.onchange=()=>{window.__limit=60;render()};}
+// search suggestions
+const q=$('#q');
+if(q){const wrap=q.parentElement;wrap.style.position='relative';
+const sug=document.createElement('div');sug.className='suggest';wrap.appendChild(sug);
+q.addEventListener('input',()=>{const s=q.value.trim().toLowerCase();
+if(s.length<2){sug.classList.remove('open');return}
+const hits=products.filter(p=>(p.dept!=='adult'||ageLevel()>=18)&&(p.dept!=='smoke'||ageLevel()>=21)&&(p.name+' '+p.dept+' '+p.sub).toLowerCase().includes(s)).slice(0,8);
+sug.innerHTML=hits.length?hits.map(p=>'<a href="product.html?id='+p.id+'"><img src="'+p.img+'" alt=""><span>'+p.name+'<small>'+p.dept+' / '+p.sub+' · $'+p.price.toFixed(2)+'</small></span></a>').join(''):'<a>No matches — try “silver”, “coat”, “charger”</a>';
+sug.classList.add('open')});
+document.addEventListener('click',e=>{if(!wrap.contains(e.target))sug.classList.remove('open')});}
+// wishlist + recently viewed
+const wish=()=>JSON.parse(localStorage.getItem('offishle-wish')||'[]');
+const recent=()=>JSON.parse(localStorage.getItem('offishle-recent')||'[]');
+document.addEventListener('click',e=>{
+const wb=e.target.closest('.wish-btn');
+if(wb){e.preventDefault();e.stopPropagation();let w=wish();const id=wb.dataset.id;
+w=w.includes(id)?w.filter(x=>x!==id):[id,...w];localStorage.setItem('offishle-wish',JSON.stringify(w));wb.classList.toggle('on');fillRails();return}
+const card=e.target.closest('a.card[href^="product.html"]');
+if(card){const id=new URL(card.href).searchParams.get('id');let r=recent().filter(x=>x!==id);r=[id,...r].slice(0,12);localStorage.setItem('offishle-recent',JSON.stringify(r))}});
+const heart='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4c.9-1.3 2.3-2.4 4.3-2.4 3.4 0 5.3 3.6 3.7 6.7C19.5 16.4 12 21 12 21z" transform="scale(.92) translate(1,0)"/></svg>';
+function decorate(){document.querySelectorAll('#grid .card .ph, .rail .card .ph').forEach(ph=>{if(ph.querySelector('.wish-btn'))return;
+const a=ph.closest('a');const id=new URL(a.href).searchParams.get('id');
+const b=document.createElement('button');b.className='wish-btn'+(wish().includes(id)?' on':'');b.dataset.id=id;b.setAttribute('aria-label','Save to wishlist');b.innerHTML=heart;ph.appendChild(b)})}
+new MutationObserver(()=>decorate()).observe(document.body,{childList:true,subtree:true});
+function cardHtml(p){return '<a class="card" href="product.html?id='+p.id+'"><div class="ph">'+(p.luxury?'<span class="lux-tag">Luxury</span>':'')+'<img loading="lazy" src="'+p.img+'" alt=""></div><div class="meta"><div class="dept-tag">'+p.dept+' / '+p.sub+'</div><div class="name">'+p.name+'</div><div class="row"><span class="price">$'+p.price.toFixed(2)+'</span><span class="buy">View</span></div></div></a>'}
+function fillRails(){if(!products.length)return;
+const ok=p=>(p.dept!=='adult'||ageLevel()>=18)&&(p.dept!=='smoke'||ageLevel()>=21);
+const feat=products.filter(p=>p.luxury&&ok(p)).slice(0,12);
+const nw=products.filter(ok).slice(-40).reverse().slice(0,12);
+const rf=$('#rail-featured'),rn=$('#rail-new');
+if(rf)rf.innerHTML=feat.map(cardHtml).join('');
+if(rn)rn.innerHTML=nw.map(cardHtml).join('');
+const byId=id=>products.find(p=>p.id===id);
+const rec=recent().map(byId).filter(p=>p&&ok(p));
+const rs=$('#recent-sec');if(rs){rs.style.display=rec.length?'':'none';$('#rail-recent').innerHTML=rec.map(cardHtml).join('')}
+const wi=wish().map(byId).filter(p=>p&&ok(p));
+const ws=$('#wish-sec');if(ws){ws.style.display=wi.length?'':'none';$('#rail-wish').innerHTML=wi.map(cardHtml).join('')}
+decorate()}
+window.__fillRails=fillRails;
+const iv=setInterval(()=>{if(products.length){fillRails();clearInterval(iv)}},300);
+const _setAge=window.setAge;window.setAge=n=>{_setAge(n);fillRails()};
+})();
+</script>
 <style>
 .agegate{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,18,16,.72);backdrop-filter:blur(6px)}
 .agegate.open{display:flex}
