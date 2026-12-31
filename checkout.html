@@ -121,6 +121,7 @@ document.getElementById('pay').onclick=()=>{
  const form=document.getElementById('form');
  if(!form.reportValidity())return;
  if(cart.some(p=>p.dept==='adult'||p.dept==='smoke')&&!document.getElementById('ageCheck').checked){alert('Please confirm your age.');return}
+ if(cart.some(p=>p.dept==='adult'||p.dept==='smoke')){alert('Adult 18+ / Smoke 21+ items check out through a separate lane opening soon. Remove them to complete this mainstream checkout — they are saved on your waitlist.');let w=[];try{w=JSON.parse(localStorage.getItem('offishle-waitlist')||'[]')}catch(x){}cart.filter(p=>p.dept==='adult'||p.dept==='smoke').forEach(p=>{if(!w.includes(p.id))w.push(p.id)});localStorage.setItem('offishle-waitlist',JSON.stringify(w));return} // lane-block
  const link=(cart.length===1&&PAYMENT_LINKS[cart[0].id])||DEFAULT_PAYMENT_LINK;
  const msg=document.getElementById('msg'); msg.style.display='block';
  if(link){msg.textContent='Redirecting to encrypted payment…'; location.href=link; return}

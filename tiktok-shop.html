@@ -192,7 +192,12 @@ let ALL=[];
 async function loadAll(){try{ALL=(await (await fetch('site-catalog.json')).json()).products}catch(e){} drawCart()}
 function getCart(){try{return JSON.parse(localStorage.getItem('offishle-cart')||'[]')}catch(e){return[]}}
 function setCart(c){localStorage.setItem('offishle-cart',JSON.stringify(c));drawCart()}
-function addCart(e,id){e.preventDefault();e.stopPropagation();const c=getCart();const f=c.find(x=>x.id===id);f?f.qty++:c.push({id,qty:1});setCart(c);e.target.textContent='Added';e.target.classList.add('added');setTimeout(()=>{e.target.textContent='Add to cart';e.target.classList.remove('added')},1100);toggleCart(true)}
+
+function laneOf(p){return p&&(p.dept==='adult'||p.dept==='smoke')?'gated':'main'}
+function joinWaitlist(e,id){e.preventDefault();e.stopPropagation();let w=[];try{w=JSON.parse(localStorage.getItem('offishle-waitlist')||'[]')}catch(x){}
+ if(!w.includes(id))w.push(id);localStorage.setItem('offishle-waitlist',JSON.stringify(w));
+ e.target.textContent='On the list';alert('Adult 18+ / Smoke 21+ checkout opens separately soon — mainstream processors ban these categories, so we keep them out of the regular cart to protect the shop. You are on the waitlist for this item.')}
+function addCart(e,id){const _p=ALL.find(x=>x.id===id);if(laneOf(_p)==='gated')return joinWaitlist(e,id);e.preventDefault();e.stopPropagation();const c=getCart();const f=c.find(x=>x.id===id);f?f.qty++:c.push({id,qty:1});setCart(c);e.target.textContent='Added';e.target.classList.add('added');setTimeout(()=>{e.target.textContent='Add to cart';e.target.classList.remove('added')},1100);toggleCart(true)}
 function dchg(id,d){let c=getCart();const f=c.find(x=>x.id===id);if(f)f.qty+=d;c=c.filter(x=>x.qty>0);setCart(c)}
 function toggleCart(open){document.getElementById('drawer').classList.toggle('open',open);document.getElementById('scrim').classList.toggle('open',open);if(open)drawCart()}
 function drawCart(){const c=getCart();const n=c.reduce((a,x)=>a+x.qty,0);const badge=document.getElementById('cartCount');if(badge){badge.textContent=n;badge.style.display=n?'flex':'none'}
@@ -246,7 +251,7 @@ async function openProduct(id){const all=await pall();const p=all.find(x=>String
  <div class="pspec"><span>Shipping</span><span>${site?'$4.99 · free $50+ · tracking':'TikTok Shop checkout'}</span></div>
  <div class="pspec"><span>Packaging</span><span>${p.dept==='adult'?'Plain, discreet, unmarked':'Standard'}</span></div>
  <div class="pspec"><span>Payment</span><span>${site?'Encrypted hosted checkout':'TikTok Shop checkout'}</span></div></div>
- <div class="pcta">${site?`<button class="pbtn" onclick="addCart(event,'${p.id}')">Add to cart</button><a class="pbtn ghost" href="checkout.html?item=${p.id}">Buy now</a>`:`<a class="pbtn" href="https://www.tiktok.com/shop/pdp/${p.id}" target="_blank" rel="noopener">Buy on TikTok</a>`}</div>
+ <div class="pcta">${site?((p.dept==='adult'||p.dept==='smoke')?`<button class="pbtn" onclick="joinWaitlist(event,'${p.id}')">Join waitlist</button><span class="pbtn ghost" style="cursor:default">Separate checkout soon</span>`:`<button class="pbtn" onclick="addCart(event,'${p.id}')">Add to cart</button><a class="pbtn ghost" href="checkout.html?item=${p.id}">Buy now</a>`):`<a class="pbtn" href="https://www.tiktok.com/shop/pdp/${p.id}" target="_blank" rel="noopener">Buy on TikTok</a>`}</div>
  <a class="pfull" href="product.html?id=${p.id}">Full product page</a>
  </div></div>`;
  document.getElementById('pmodal').classList.add('open');document.body.style.overflow='hidden';}

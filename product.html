@@ -126,7 +126,7 @@ async function load(){
     <div class="spec"><span>Payment</span><span>${site?'Encrypted hosted checkout':'TikTok Shop checkout'}</span></div>
    </div>
    <div class="cta">
-    ${site?`<button class="btn" onclick="addCart(event,'${P.id}')">Add to cart</button><a class="btn ghost" href="checkout.html?item=${P.id}">Buy now</a>`
+    ${site?((P.dept==='adult'||P.dept==='smoke')?`<button class="btn" onclick="joinWaitlist(event,'${P.id}')">Join waitlist</button><span class="btn ghost">Separate checkout soon</span>`:`<button class="btn" onclick="addCart(event,'${P.id}')">Add to cart</button><a class="btn ghost" href="checkout.html?item=${P.id}">Buy now</a>`)
           :`<a class="btn" href="https://www.tiktok.com/shop/pdp/${P.id}" target="_blank" rel="noopener">Buy on TikTok Shop</a><a class="btn ghost" href="tiktok-shop.html">More TikTok products</a>`}
    </div>
    <div class="trust"><div>Real materials<br>honest labels</div><div>Tracking<br>every order</div><div>Encrypted<br>payment</div></div>
@@ -139,7 +139,12 @@ async function load(){
 }
 function getCart(){try{return JSON.parse(localStorage.getItem('offishle-cart')||'[]')}catch(e){return[]}}
 function setCart(c){localStorage.setItem('offishle-cart',JSON.stringify(c));drawCart()}
-function addCart(e,id){const c=getCart();const f=c.find(x=>x.id===id);f?f.qty++:c.push({id,qty:1});setCart(c);toggleCart(true)}
+
+function laneOf(p){return p&&(p.dept==='adult'||p.dept==='smoke')?'gated':'main'}
+function joinWaitlist(e,id){e.preventDefault();e.stopPropagation();let w=[];try{w=JSON.parse(localStorage.getItem('offishle-waitlist')||'[]')}catch(x){}
+ if(!w.includes(id))w.push(id);localStorage.setItem('offishle-waitlist',JSON.stringify(w));
+ e.target.textContent='On the list';alert('Adult 18+ / Smoke 21+ checkout opens separately soon — mainstream processors ban these categories, so we keep them out of the regular cart to protect the shop. You are on the waitlist for this item.')}
+function addCart(e,id){if(laneOf(P)==='gated')return joinWaitlist(e,id);const c=getCart();const f=c.find(x=>x.id===id);f?f.qty++:c.push({id,qty:1});setCart(c);toggleCart(true)}
 function dchg(id,d){let c=getCart();const f=c.find(x=>x.id===id);if(f)f.qty+=d;c=c.filter(x=>x.qty>0);setCart(c)}
 function toggleCart(open){document.getElementById('drawer').classList.toggle('open',open);document.getElementById('scrim').classList.toggle('open',open);if(open)drawCart()}
 function drawCart(){const c=getCart();const n=c.reduce((a,x)=>a+x.qty,0);const badge=document.getElementById('cartCount');badge.textContent=n;badge.style.display=n?'flex':'none';
